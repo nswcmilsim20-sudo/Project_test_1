@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA Financial Calculator</title>
+    <link href="main.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <h1 class="text-center mb-5">🎓 MBA Financial Formulas</h1>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card calc-card p-4">
+                    <h3 class="card-title">💰 Future Value (FV)</h3>
+                    <p class="text-muted small">สูตร: $FV = PV \times (1 + r)^n$</p>
+
+                    <div class="mb-3">
+                        <label class="form-label">เงินต้น (PV):</label>
+                        <input type="number" id="fv_pv" class="form-control" placeholder="เช่น 1000">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">อัตราดอกเบี้ยต่อปี % (r):</label>
+                        <input type="number" id="fv_r" class="form-control" placeholder="เช่น 5">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">จำนวนปี (n):</label>
+                        <input type="number" id="fv_n" class="form-control" placeholder="เช่น 10">
+                    </div>
+
+                    <button onclick="calculateFV()" class="btn btn-primary w-100">คำนวณ FV</button>
+
+                    <div class="mt-3 text-center">
+                        <label>ผลลัพธ์:</label>
+                        <div id="fv_result" class="result-box">0.00 บาท</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card calc-card p-4">
+                    <h3 class="card-title">📈 CAPM Model</h3>
+                    <p class="text-muted small">สูตร: $Re = R_f + \beta(R_m - R_f)$</p>
+
+                    <div class="mb-3">
+                        <label class="form-label">Risk-Free Rate % ($R_f$):</label>
+                        <input type="number" id="capm_rf" class="form-control" placeholder="เช่น 2.5">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Beta ($\beta$):</label>
+                        <input type="number" id="capm_beta" class="form-control" placeholder="เช่น 1.2">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Market Return % ($R_m$):</label>
+                        <input type="number" id="capm_rm" class="form-control" placeholder="เช่น 8">
+                    </div>
+
+                    <button onclick="calculateCAPM()" class="btn btn-success w-100">คำนวณ CAPM</button>
+
+                    <div class="mt-3 text-center">
+                        <label>ผลตอบแทนที่คาดหวัง:</label>
+                        <div id="capm_result" class="result-box">0.00 %</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>
